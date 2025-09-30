@@ -1,0 +1,341 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  background: #111;
+  color: #f0f0f0;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #000;
+  width: 200px;
+  height: 100vh;
+  padding: 2rem 1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.sidebar .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ffcc00;
+  text-align: center;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-left: 1rem;
+}
+
+.side-nav a {
+  text-decoration: none;
+  color: #f0f0f0;
+  font-size: 1.1rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.side-nav a:hover,
+.side-nav a.active {
+  background: #222;
+  color: #ffcc00;
+}
+
+/* Page Layout */
+.container {
+  margin-left: 200px;
+  margin-top: 60px;
+  padding-top: 80px;
+  display: flex;
+  flex-direction: row;
+  padding: 2rem;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: nowrap; /* 🔥 Prevents wrapping */
+}
+
+
+/* Left Column */
+.intro {
+  width: 35%;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 2rem;
+}
+
+.intro h1 {
+  font-size: 3rem;
+  color: #ffcc00;
+  margin-bottom: 1rem;
+}
+
+.intro ul {
+  list-style: none;
+  font-size: 1.1rem;
+  color: #ccc;
+  line-height: 2;
+}
+
+/* Search Bar */
+.search-bar {
+  margin-top: 2rem;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 1rem;
+  background: #2a2a2a;
+  color: #f0f0f0;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+}
+
+.search-bar input:focus {
+  outline: none;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+}
+
+/* Right Video Grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 per row */
+  gap: 30px;
+  padding: 20px;
+  margin-top: 30px;
+  justify-items: center;
+}
+
+.video-card {
+  background-color: #121212;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+  max-width: 420px; /* Original size */
+  text-align: center;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.08); /* subtle idle glow */
+  border: 2px solid rgba(255, 255, 255, 0.08); /* subtle border */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 18px rgba(255, 204, 0, 0.6); /* brighter yellow glow */
+  border: 2px solid #ffcc00; /* highlight border */
+}
+
+.video-card video {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.video-card:hover video {
+  transform: scale(1.02); /* slight zoom on hover */
+}
+
+.video-card h3 {
+  margin-top: 10px;
+  color: white;
+  font-size: 1.1rem;
+  text-shadow: 0 0 1px yellow;
+  font-weight: bold;
+}
+
+/* Load More Button */
+.load-more {
+  display: block;
+  margin: 2rem auto;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  background-color: #333;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.load-more:hover {
+  background-color: #555;
+}
+
+/* Load More Button */
+.load-more {
+  display: block;
+  margin: 2rem auto;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  border: none;
+  background: #ffcc00;
+  color: #000;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.load-more:hover {
+  background: #e6b800;
+}
+
+/* Genre Top Bar */
+.top-genres {
+  position: fixed;
+  top: 0;
+  left: 200px; /* matches sidebar width */
+  right: 0;
+  height: 60px;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  gap: 1rem;
+  z-index: 999;
+  border-bottom: 1px solid #333;
+}
+
+.genre-btn {
+  background: transparent;
+  color: #ccc;
+  border: 1.8px solid #555;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px; /* pill shape */
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.genre-btn:hover {
+  background: #ffcc00;
+  color: #000;
+  border-color: #ffcc00;
+}
+
+.genre-btn.active {
+  background: #ffcc00;
+  color: #000;
+  border-color: #ffcc00;
+}
+
+.page-header {
+  width: 100%;
+  background: #1a1a1a;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #333;
+  position: fixed;
+  top: 0;
+  left: 200px; /* aligns with sidebar width */
+  z-index: 998;
+}
+
+.page-header h1 {
+  color: #ffcc00;
+  font-size: 1.8rem;
+}
+
+.page-content {
+  padding: 6rem 2rem 2rem 2rem; /* spacing below fixed header */
+}
+
+
+.video-card img {
+  width: 100%;
+  height: 250px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* 🎯 Like / Dislike Buttons */
+.video-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.video-actions button {
+  background: #222;
+  color: #ccc;
+  border: 1px solid #555;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.video-actions button:hover {
+  background: #ffcc00;
+  color: #000;
+  border-color: #ffcc00;
+}
+
+.video-actions span {
+  color: #ffcc00;
+  font-weight: bold;
+}
+
+/* 🔍 Search Suggestions Box */
+.suggestions {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  margin-top: 5px;
+  position: absolute;
+  width: calc(100% - 2rem);
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.suggestions div {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  color: #ccc;
+}
+
+.suggestions div:hover {
+  background: #ffcc00;
+  color: #000;
+}
+
+/* ⬇ Sort Dropdown */
+#sortSelect {
+  background: #222;
+  color: #ccc;
+  border: 1px solid #555;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#sortSelect:hover {
+  background: #ffcc00;
+  color: #000;
+  border-color: #ffcc00;
+}

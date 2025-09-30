@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PlayMe</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <%- include('partials/sidebar', { page }) %>
+
+  <main class="container">
+    <section class="intro">
+      <h1>PLAYME</h1>
+      <ul>
+        <li>Did I</li>
+        <li>just catch</li>
+        <li>Your Interest</li>
+        <li>Then, GO ON</li>
+        <li>PLAY ME</li>
+      </ul>
+
+      <!-- 🔍 Search bar -->
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search videos..." />
+      </div>
+
+      <!-- 🎯 Genre buttons loaded from DB -->
+      <div id="genreButtons" class="top-genres"></div>
+    </section>
+
+    <!-- 📺 Dynamic video results go here -->
+<!-- 📺 Dynamic video results go here -->
+<section class="gallery-wrapper">
+  <div class="gallery" id="videoResults"></div>
+  <button id="loadMoreBtn" class="load-more" style="display: none;">Load More</button>
+</section>
+
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

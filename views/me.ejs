@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ME - PlayMe</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .container{margin-left: 33%;}
+    .me-section{padding:2rem;width:100%;}
+    .me-header{text-align:center;margin-bottom:2rem;}
+    .me-header img{width:150px;height:150px;border-radius:50%;border:3px solid #ffcc00;object-fit:cover;margin-bottom:1rem;}
+    .me-header h1{color:#ffcc00;font-size:2rem;}
+    .me-header p{color:#ccc;font-size:1.1rem;max-width:600px;margin:auto;line-height:1.6;}
+
+    .fav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem;margin-top:10px;}
+    .fav-card{background:#121212;border-radius:12px;overflow:hidden;text-align:center;border:2px solid rgba(255,255,255,0.08);transition:.3s;cursor:pointer;}
+    .fav-card:hover{transform:translateY(-5px);box-shadow:0 0 18px rgba(255,204,0,0.6);border:2px solid #ffcc00;}
+    .fav-card img{width:100%;height:160px;object-fit:cover;}
+    .fav-card p{padding:0.5rem;color:#fff;font-weight:bold;}
+
+    .toggle-btn{width:50%;padding:10px;background:#222;color:#ffcc00;border:none;text-align:left;border-radius:6px;font-size:1rem;cursor:pointer;margin-top:1.5rem;margin-left: 20%;}
+    .toggle-content{display:none;margin-top:8px;}
+
+    /* Modal */
+    .modal{display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;z-index:1000;}
+    .modal-content{background:#1a1a1a;padding:20px;border-radius:10px;width:350px;color:#fff;}
+    .modal-content input, .modal-content select{width:100%;padding:10px;margin-top:10px;border:none;border-radius:6px;background:#2a2a2a;color:#fff;}
+    .modal-content button{margin-top:15px;padding:10px 20px;background:#ffcc00;color:#000;border:none;border-radius:6px;cursor:pointer;}
+  </style>
+</head>
+<body>
+
+  <%- include('partials/sidebar', { page }) %>
+
+  <main class="container">
+    <div class="me-section">
+
+      <div class="me-header">
+        <img src="/images/me-profile.jpg" alt="Profile">
+        <h1>Hey <span style="color:#ffcc00;"><%= user.fullName %></span> 👋</h1>
+        <p>GET A VIEW OF YOUR PERSONAL SPACE IN <span style="color:#ffcc00;">PLAYME</span>!</p>
+      </div>
+
+      <!-- Upload Button -->
+      <button class="toggle-btn" onclick="openModal()">⬆ Upload Video</button>
+
+      <!-- ✅ Recently Watched Section -->
+      <button class="toggle-btn" onclick="toggleSection('historySection')">📜 Recently Watched</button>
+      <div id="historySection" class="toggle-content">
+        <% if(history && history.length) { %>
+          <div class="fav-grid">
+            <% history.forEach(item => { %>
+              <a href="/video/<%= item.videoId._id %>">
+                <div class="fav-card">
+                  <img src="<%= item.videoId.thumbnail %>" alt="<%= item.videoId.title %>">
+                  <p><%= item.videoId.title %></p>
+                </div>
+              </a>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p style="color:#888;">No videos watched yet.</p>
+        <% } %>
+      </div>
+
+      <!-- ✅ Liked Videos Section -->
+      <button class="toggle-btn" onclick="toggleSection('likedSection')">❤️ Liked Videos</button>
+      <div id="likedSection" class="toggle-content">
+        <% if(likedVideos && likedVideos.length) { %>
+          <div class="fav-grid">
+            <% likedVideos.forEach(video => { %>
+              <a href="/video/<%= video._id %>">
+                <div class="fav-card">
+                  <img src="<%= video.thumbnail %>" alt="<%= video.title %>">
+                  <p><%= video.title %></p>
+                </div>
+              </a>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <p style="color:#888;">No liked videos yet.</p>
+        <% } %>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Upload Modal -->
+  <div class="modal" id="uploadModal">
+    <div class="modal-content">
+      <h3 style="margin-top:0;">Upload Video</h3>
+      <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="videoFile" required>
+        <select name="genre" required>
+          <option value="">Select Genre</option>
+          <% genres.forEach(g => { %>
+            <option value="<%= g %>"><%= g %></option>
+          <% }) %>
+        </select>
+        <button type="submit">Upload</button>
+        <button type="button" onclick="closeModal()" style="margin-left:8px;background:#444;color:#fff;">Cancel</button>
+      </form>
+    </div>
+  </div>
+  <!-- ✅ Success Toast -->
+<div id="uploadToast" style="display:none;position:fixed;bottom:20px;right:20px;background:#00c853;color:#fff;padding:12px 18px;border-radius:8px;font-family:'Montserrat',sans-serif;z-index:2000;">
+  Video uploaded successfully 🎉
+</div>
+
+  <script>
+    function toggleSection(id){
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === "block") ? "none" : "block";
+    }
+    function openModal(){
+      document.getElementById("uploadModal").style.display = "flex";
+    }
+    function closeModal(){
+      document.getElementById("uploadModal").style.display = "none";
+    }
+     if (window.location.search.includes("uploaded=true")) {
+    const toast = document.getElementById("uploadToast");
+    toast.style.display = "block";
+    setTimeout(() => { toast.style.display = "none"; }, 3000);
+  }
+  </script>
+</body>
+</html>
